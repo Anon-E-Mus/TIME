@@ -16,5 +16,6 @@ Run time (scripts/30_run_smoke.sh)
 * `DEVICE_DEFAULT` cuda or cpu when DEVICE is not set
 * `EXTRA_ENV`     VAR=value pairs exported to the experiment process (`$NROOT` / `$NREPO` = native paths of smoke_test/ and the repo)
 * `PREFETCH`      python statement run in the model's env (cwd smoke_test/work) before the experiment, e.g. to fetch one checkpoint
+* `WEIGHTS_SMALL / WEIGHTS_LARGE`   Hugging Face repos (space separated) fetched by scripts/12_download_models.sh for each profile
 
 Other files: `ORDER.txt` (keys in run order), `third_party.lock` (pinned commits of the cloned repos), `_data.env` (helper env).

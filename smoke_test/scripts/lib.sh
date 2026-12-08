@@ -40,14 +40,14 @@ env_python() {
 # load registry/<key>.env   (one file per model; see registry/README.md for the variable list)
 #   build time : PY  EDITABLE  BUILD_ENV  IMPORT_CHECK
 #   run time   : EXPERIMENT  MODES  MODEL_ID_SMALL  MODEL_ID_LARGE  ARGS_SMALL  ARGS_LARGE  ARGS_COMMON
-#                DEVICE_DEFAULT  EXTRA_ENV  PREFETCH
+#                DEVICE_DEFAULT  EXTRA_ENV  PREFETCH  WEIGHTS_SMALL  WEIGHTS_LARGE
 load_model() {
   local key="$1"
   [ -f "$ROOT/registry/$key.env" ] || die "unknown model key '$key' (no registry/$key.env)"
   PY="3.11"; EDITABLE=""; BUILD_ENV=""; IMPORT_CHECK="pass"
   EXPERIMENT=""; MODES="uts"
   MODEL_ID_SMALL=""; MODEL_ID_LARGE=""; ARGS_SMALL=""; ARGS_LARGE=""; ARGS_COMMON=""
-  DEVICE_DEFAULT="cuda"; EXTRA_ENV=""; PREFETCH=""
+  DEVICE_DEFAULT="cuda"; EXTRA_ENV=""; PREFETCH=""; WEIGHTS_SMALL=""; WEIGHTS_LARGE=""
   # shellcheck disable=SC1090
   source "$ROOT/registry/$key.env"
 }

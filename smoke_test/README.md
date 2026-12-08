@@ -47,6 +47,19 @@ bash run.sh scripts/40_verify.sh                     # output/small/summary.csv 
 `scripts/31_run_all_smoke.sh` runs all models in one call. `40_verify.sh` checks shape, NaN / inf, quantile order and metrics of every
 run and compares uts with mts building by building. To re-use downloads from another checkout, set `UV_CACHE_DIR` and `HF_HOME`.
 
+## Downloading the models only (no data needed)
+`scripts/12_download_models.sh` fetches the Hugging Face weights of the registry models without running anything. It needs only the
+helper env (`bash run.sh scripts/20_build_env.sh _data`, built from a requirements file, no dataset involved):
+```bash
+PROFILE=large DRY_RUN=1 bash run.sh scripts/12_download_models.sh     # list the repos and their sizes, download nothing
+PROFILE=large bash run.sh scripts/12_download_models.sh               # download (PROFILE=small | large | both)
+bash run.sh scripts/12_download_models.sh kairos chronos3             # only some models
+```
+Weights go to the Hugging Face cache (`HF_HOME`, default `smoke_test/.hf-cache`); runs must use the same `HF_HOME` to find them.
+Repos that do not exist are reported and skipped (e.g. there is no `moirai-2.0-R-large`). VisionTS++ does not use a plain
+Hub snapshot: its checkpoint is prefetched through its own env (registry `PREFETCH`) if that env is built, otherwise on its first
+run. TS-ICL downloads its own checkpoint on its first run.
+
 ## Switching to the larger models and the full dataset
 Environment variables on `scripts/30_run_smoke.sh` / `31_run_all_smoke.sh`:
 ```
@@ -56,7 +69,7 @@ CONFIG=configs/datasets_ashrae.yaml  DS_UTS=ASHRAE_UTS/H  DS_MTS=ASHRAE_MTS/H  T
 OUT_TAG=<x>                        # keep a run apart: output/<profile>_<x>/
 ```
 e.g. `PROFILE=large CONFIG=configs/datasets_ashrae.yaml DS_UTS=ASHRAE_UTS/H DS_MTS=ASHRAE_MTS/H bash run.sh scripts/30_run_smoke.sh chronos3`,
-then `PROFILE=large EXPECT_BUILDINGS=0 EXPECT_WINDOWS=0 bash run.sh scripts/40_verify.sh`. Only chronos3, moirai2, kairos, timestral
+then `PROFILE=large EXPECT_BUILDINGS=0 EXPECT_WINDOWS=0 bash run.sh scripts/40_verify.sh`. Only chronos3, kairos, timestral
 and visiontspp have a different larger checkpoint; the others have a single released one (see the comments in each registry file;
 the ttm_r3 large path is untested).
 
