@@ -1,0 +1,12 @@
+# Air-quality smoke datasets (read through --config). Built by scripts/02b_make_airquality_data.sh.
+datasets:
+  AQ_SMOKE_UTS/H:   # AURN PM2.5, 10 stations, each its own univariate series
+    test_length: 168
+    val_length: 168
+    short:
+      prediction_length: 24    # 7 windows
+  AQ_SMOKE_MTS/H:   # the same 10 stations as one multivariate series
+    test_length: 168
+    val_length: 168
+    short:
+      prediction_length: 24

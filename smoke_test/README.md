@@ -88,3 +88,14 @@ the ttm_r3 large path is untested).
 * `diagnostics/` holds the checks behind the uts-only decisions (`mode_agreement.sh`, `ttm_r3_channels.sh`, `ttm_r3_weights.sh`).
 * `requirements/lock/` (git-ignored) receives the exact versions resolved on your machine by `20_build_env.sh`;
   `LOCKED=1 bash run.sh scripts/20_build_env.sh <key>` re-installs exactly those on the same machine.
+
+## Air-quality smoke test (AirQualityData)
+
+Same recipe on the air-quality data (AURN, PM2.5, 10 stations, last 2000 hourly rows of the already-imputed per-station files;
+`AQ_SRC` / `AQ_POLLUTANT` / `N_ROWS` override the source folder, pollutant and length):
+
+```bash
+bash run.sh scripts/02b_make_airquality_data.sh      # -> data/hf_dataset/AQ_SMOKE_UTS/H and AQ_SMOKE_MTS/H
+CONFIG=configs/datasets_aq_smoke.yaml DS_UTS=AQ_SMOKE_UTS/H DS_MTS=AQ_SMOKE_MTS/H \
+  PROFILE=large DEVICE=cuda CUDA_VISIBLE_DEVICES=0 OUT_TAG=aq bash run.sh scripts/31_run_all_smoke.sh   # one model at a time, context 168, horizon 24
+```
