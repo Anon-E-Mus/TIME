@@ -1,0 +1,4 @@
+# from TIME scripts/run_chronos2.sh: pip install chronos-forecasting torch datasets gluonts dotenv
+-r common.txt
+chronos-forecasting
+torch

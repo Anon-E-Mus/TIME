@@ -1,0 +1,4 @@
+# TTM-R3: granite-tsfm (third_party/granite-tsfm, editable) provides tsfm_public; its pyproject pins torch>=2.10,<2.12.
+# Listing torch here makes uv pick the right CUDA wheel (UV_TORCH_BACKEND) before the editable install.
+-r common.txt
+torch>=2.10,<2.12

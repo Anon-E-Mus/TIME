@@ -1,0 +1,3 @@
+# from TIME scripts/run_tirex.sh: pip install tirex-ts; pip install dotenv gluonts datasets
+-r common.txt
+tirex-ts

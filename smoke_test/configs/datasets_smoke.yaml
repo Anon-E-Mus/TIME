@@ -1,0 +1,14 @@
+# Datasets of the smoke test (read through --config, in addition to TIME's own src/timebench/config/datasets.yaml).
+# Built by scripts/02_make_smoke_data.sh from one ASHRAE site (10 buildings, the full year of hourly readings).
+datasets:
+  ASHRAE_SMOKE_UTS/H:   # ONE site, 10 buildings, each building its own univariate series
+    test_length: 168    # last 7 days
+    val_length: 168
+    short:
+      prediction_length: 24    # 168/24 = 7 windows
+
+  ASHRAE_SMOKE_MTS/H:   # the same 10 buildings forecast jointly as one multivariate series
+    test_length: 168
+    val_length: 168
+    short:
+      prediction_length: 24    # 7 windows

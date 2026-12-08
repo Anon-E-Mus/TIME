@@ -1,0 +1,4 @@
+# PatchTST-FM r2: granite-tsfm >= 0.3.9 per the model card; TIME's run_patchtst_fm.sh uses the granite-tsfm clone
+# (third_party/granite-tsfm, editable). The `[notebooks]` extra (jupyter/plotly/...) is NOT installed: it is plotting only.
+-r common.txt
+torch>=2.10,<2.12

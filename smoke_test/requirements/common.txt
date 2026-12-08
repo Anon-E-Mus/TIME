@@ -1,0 +1,12 @@
+# Third-party packages imported by timebench.evaluation (src/timebench/evaluation/*.py imports: datasets, dotenv,
+# gluonts, numpy, pandas, pyarrow, toolz, yaml). Shared by every model env via `-r common.txt`.
+# `python-dotenv` provides the `dotenv` module that TIME's run scripts install as the `dotenv` meta-package.
+# pyarrow<26 : same pin TIME's own run_timestral.sh uses (pyarrow 26 needs numpy 2).
+datasets
+gluonts
+python-dotenv
+pyyaml
+toolz
+pandas
+numpy
+pyarrow<26

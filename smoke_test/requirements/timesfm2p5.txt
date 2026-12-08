@@ -1,0 +1,6 @@
+# from TIME scripts/run_timesfm2p5.sh: pip install -e <timesfm clone>; pip install datasets gluonts dotenv torch
+# (the editable install of third_party/timesfm is done by scripts/20_build_env.sh via registry/timesfm2p5.env)
+-r common.txt
+torch
+huggingface_hub
+safetensors

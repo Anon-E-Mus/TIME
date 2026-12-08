@@ -1,0 +1,7 @@
+# from TIME scripts/run_visiontspp.sh: pip install visionts datasets gluonts dotenv torch
+# + requests: visionts/util.py imports it but the package does not declare it (found by the import check, build 2026-12-08)
+-r common.txt
+visionts
+torch
+huggingface_hub
+requests

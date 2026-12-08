@@ -1,0 +1,16 @@
+# everything the smoke test builds or downloads stays out of git
+envs/
+.uv-cache/
+.uv-python/
+.hf-cache/
+third_party/
+data/
+work/
+output/
+logs/
+# exact package versions resolved on one machine (platform / CUDA specific): kept locally, not committed
+requirements/lock/
+
+# the repository-wide .gitignore ignores *.txt; these are source files of the smoke test
+!requirements/*.txt
+!registry/ORDER.txt

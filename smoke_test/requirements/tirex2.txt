@@ -1,0 +1,4 @@
+# TiRex-2: pip package `tirex-2` (import name tirex2), per https://github.com/NX-AI/tirex-2 (README: pip install "tirex-2[examples,fev,gluonts]";
+# the base package is enough for forecasting).
+-r common.txt
+tirex-2

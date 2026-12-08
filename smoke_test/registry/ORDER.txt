@@ -1,0 +1,17 @@
+# model keys, in the order they are built and run. One registry/<key>.env + requirements/<key>.txt per key.
+# (the user's list: chronos 3,2 | timesfm 3,2.5 | moirai 2 | ttm r3 | Kairos | patchtstfm r2 | visiontspp | toto | tirex | sundial | timestral | ts icl | tirex 2)
+chronos3
+chronos2
+timesfm3
+timesfm2p5
+moirai2
+ttm_r3
+kairos
+patchtst_fm_r2
+visiontspp
+toto
+tirex
+sundial
+timestral
+tsicl
+tirex2

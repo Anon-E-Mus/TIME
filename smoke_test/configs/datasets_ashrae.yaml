@@ -1,0 +1,25 @@
+# The full ASHRAE Great Energy Predictor III data (all sites) for the real run after the smoke test:
+#   CONFIG=configs/datasets_ashrae.yaml DS_UTS=ASHRAE_UTS/H DS_MTS=ASHRAE_MTS/H TERMS="short medium long" \
+#     PROFILE=large bash run.sh scripts/30_run_smoke.sh chronos3
+# Build the Arrow datasets with timebench.evaluation.dataset_builder (see docs/DATASET_FORMAT.md) from
+# processed CSVs of one site per file: --to-univariate for ASHRAE_UTS, plain for ASHRAE_MTS.
+datasets:
+  ASHRAE_UTS/H:   # single building, independent
+    test_length: 720  # 30 days
+    val_length: 720
+    short:
+      prediction_length: 24    # 720/24 = 30 windows
+    medium:
+      prediction_length: 48
+    long:
+      prediction_length: 72
+
+  ASHRAE_MTS/H:   # the buildings of one site, forecast jointly
+    test_length: 720  # 30 days
+    val_length: 720
+    short:
+      prediction_length: 24    # 720/24 = 30 windows
+    medium:
+      prediction_length: 48
+    long:
+      prediction_length: 72

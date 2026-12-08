@@ -1,0 +1,6 @@
+# from TIME scripts/run_toto.sh: pip install toto-ts; pip install dotenv
+# + setuptools<81: gluonts -> lightning still does `import pkg_resources`, which setuptools 81+ removed
+#   (found by the import check, build 2026-12-08)
+-r common.txt
+toto-ts
+setuptools<81

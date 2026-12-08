@@ -1,0 +1,3 @@
+# from TIME scripts/run_tsicl.sh: python 3.12; pip install tsicl[bench]
+-r common.txt
+tsicl[bench]

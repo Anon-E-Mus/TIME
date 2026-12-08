@@ -1,0 +1,7 @@
+# Kairos: the repo's own pyproject (torch~=2.6, numpy==2.2.5, pandas==2.2.3, transformers~=4.56, einops, jaxtyping,
+# matplotlib) is installed with the editable install of third_party/Kairos. Only TIME-side deps are listed here.
+# (TIME's scripts/run_kairos.sh also installs: python-dotenv datasets pyarrow gluonts - all in common.txt)
+# + datasets<5: transformers~=4.56 forces huggingface-hub<1.0, but datasets 5.x imports names that only exist in hub>=1.0
+#   ("cannot import name 'BucketNotFoundError'", found by the first smoke run 2026-12-08)
+-r common.txt
+datasets<5

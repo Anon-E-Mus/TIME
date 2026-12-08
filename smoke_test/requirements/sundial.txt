@@ -1,0 +1,4 @@
+# from TIME scripts/run_sundial.sh: pip install transformers==4.40.1 torch datasets gluonts dotenv
+-r common.txt
+transformers==4.40.1
+torch
