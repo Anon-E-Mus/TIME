@@ -28,18 +28,17 @@ if [ "${#REPOS[@]}" -gt 0 ]; then
   "$PYDATA" "$ROOT/scripts/download_weights.py" ${DRY_RUN:+--dry-run} "${REPOS[@]}" || status=1
 fi
 
-# models that fetch their weights another way (registry PREFETCH), run in their own env
-if [ -z "${DRY_RUN:-}" ]; then
-  mkdir -p "$ROOT/work"
-  for key in "${KEYS[@]}"; do
-    load_model "$key"
-    [ -n "$PREFETCH" ] || continue
-    PYBIN="$(env_python "$key")"
-    if [ ! -x "$PYBIN" ]; then log "[$key] env not built - its weights will download on the first run"; continue; fi
-    for p in $([ "$PROFILE" = both ] && echo "small large" || echo "$PROFILE"); do
-      log "[$key] prefetch ($p)"
-      ( export PROFILE="$p"; cd "$ROOT/work" && "$PYBIN" -c "$PREFETCH" ) || status=1
-    done
+# models whose checkpoint is a single file in a repo that holds several (registry PREFETCH, e.g. VisionTS++): the statement only needs
+# huggingface_hub, so it runs in the model's env if that is built, otherwise in the helper env
+mkdir -p "$ROOT/work"
+for key in "${KEYS[@]}"; do
+  load_model "$key"
+  [ -n "$PREFETCH" ] || continue
+  PYBIN="$(env_python "$key")"; [ -x "$PYBIN" ] || PYBIN="$PYDATA"
+  for p in $([ "$PROFILE" = both ] && echo "small large" || echo "$PROFILE"); do
+    if [ -n "${DRY_RUN:-}" ]; then log "[$key] would prefetch the $p checkpoint file into smoke_test/work/hf_models (see registry PREFETCH)"; continue; fi
+    log "[$key] prefetch ($p)"
+    ( export PROFILE="$p"; cd "$ROOT/work" && "$PYBIN" -c "$PREFETCH" ) || status=1
   done
-fi
+done
 exit "$status"

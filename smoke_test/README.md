@@ -56,9 +56,10 @@ PROFILE=large bash run.sh scripts/12_download_models.sh               # download
 bash run.sh scripts/12_download_models.sh kairos chronos3             # only some models
 ```
 Weights go to the Hugging Face cache (`HF_HOME`, default `smoke_test/.hf-cache`); runs must use the same `HF_HOME` to find them.
-Repos that do not exist are reported and skipped (e.g. there is no `moirai-2.0-R-large`). VisionTS++ does not use a plain
-Hub snapshot: its checkpoint is prefetched through its own env (registry `PREFETCH`) if that env is built, otherwise on its first
-run. TS-ICL downloads its own checkpoint on its first run.
+Repos that do not exist are reported and skipped (e.g. there is no `moirai-2.0-R-large`). VisionTS++ is the exception: its Hub repo
+holds several checkpoints (4 GB in all), so only the one file of the chosen profile is fetched (base 460 MB, large 1.3 GB) into
+`smoke_test/work/hf_models/VisionTSpp`, which is where `experiments/visiontspp.py` looks when run from `smoke_test/work`; for runs from the
+repo root, copy or link that folder to `<repo>/hf_models/VisionTSpp`. TS-ICL (`taharnbl/TS-ICL`, 219 MB) is an ordinary Hub repo.
 
 ## Switching to the larger models and the full dataset
 Environment variables on `scripts/30_run_smoke.sh` / `31_run_all_smoke.sh`:
