@@ -56,6 +56,8 @@ PROFILE=large bash run.sh scripts/12_download_models.sh               # download
 bash run.sh scripts/12_download_models.sh kairos chronos3             # only some models
 ```
 Weights go to the Hugging Face cache (`HF_HOME`, default `smoke_test/.hf-cache`); runs must use the same `HF_HOME` to find them.
+It is safe to re-run: every file is checked against the cache first, repos that are already complete are reported as
+"already present" and skipped, and a partly downloaded repo only fetches its missing files (`DRY_RUN=1` shows which is which).
 Repos that do not exist are reported and skipped (e.g. there is no `moirai-2.0-R-large`). VisionTS++ is the exception: its Hub repo
 holds several checkpoints (4 GB in all), so only the one file of the chosen profile is fetched (base 460 MB, large 1.3 GB) into
 `smoke_test/work/hf_models/VisionTSpp`, which is where `experiments/visiontspp.py` looks when run from `smoke_test/work`; for runs from the
