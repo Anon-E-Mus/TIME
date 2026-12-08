@@ -19,3 +19,6 @@ Run time (scripts/30_run_smoke.sh)
 * `WEIGHTS_SMALL / WEIGHTS_LARGE`   Hugging Face repos (space separated) fetched by scripts/12_download_models.sh for each profile
 
 Other files: `ORDER.txt` (keys in run order), `third_party.lock` (pinned commits of the cloned repos), `_data.env` (helper env).
+
+`POST_INSTALL` (optional, build time): extra pip requirements installed after `requirements/<key>.txt`, overriding its pins
+(moirai2 uses it to replace uni2ts' `torch<2.5` with a build that has Blackwell / RTX 50xx kernels).

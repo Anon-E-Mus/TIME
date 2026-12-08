@@ -44,6 +44,13 @@ for rel in $EDITABLE; do
   env $BUILD_ENV uv pip install --python "$PYN" $NODEPS -e "$(to_native "$ROOT/$rel")"
 done
 
+if [ -n "$POST_INSTALL" ]; then
+  # packages installed AFTER the requirements, overriding their pins (e.g. a Blackwell-capable torch over uni2ts' torch<2.5)
+  log "[$KEY] post-install: $POST_INSTALL"
+  # shellcheck disable=SC2086
+  uv pip install --python "$PYN" $POST_INSTALL
+fi
+
 uv pip freeze --python "$PYN" --exclude-editable > "$LOCKFILE"
 log "[$KEY] wrote requirements/lock/$KEY.freeze.txt ($(wc -l < "$LOCKFILE") packages)"
 
