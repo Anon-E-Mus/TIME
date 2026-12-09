@@ -80,7 +80,7 @@ def clean_and_impute(x: np.ndarray, z=10.0, scale_floor=0.25, frozen_hours=168, 
         for s, e in _runs(np.isnan(x)):
             if e - s <= max_gap and s > 0 and e < len(x):
                 a, b = np.log1p(x[s - 1]), np.log1p(x[e])
-                x[s:e] = np.expm1(a + (b - a) * (np.arange(1, e - s + 1) / (e - s + 1)))
+                x[s:e] = np.maximum(np.expm1(a + (b - a) * (np.arange(1, e - s + 1) / (e - s + 1))), 0.0) + 0.0  # + 0.0: no -0.0
                 flags[s:e] = INTERP
     return x, flags, removed
 
