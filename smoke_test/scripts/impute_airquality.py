@@ -110,6 +110,7 @@ def clean_and_impute(x, ts, z=10.0, scale_floor=0.25, frozen_hours=168, max_gap=
                     mh[k] = np.median(y[m])
             x[todo] = np.expm1(mh[key[todo]])
             flags[todo] = CLIMATOLOGY
+    x = x + 0.0                                           # turns any -0.0 into 0.0
     return x, flags, removed
 
 
