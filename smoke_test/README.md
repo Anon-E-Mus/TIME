@@ -99,3 +99,17 @@ bash run.sh scripts/02b_make_airquality_data.sh      # -> data/hf_dataset/AQ_SMO
 CONFIG=configs/datasets_aq_smoke.yaml DS_UTS=AQ_SMOKE_UTS/H DS_MTS=AQ_SMOKE_MTS/H \
   PROFILE=large DEVICE=cuda CUDA_VISIBLE_DEVICES=0 OUT_TAG=aq bash run.sh scripts/31_run_all_smoke.sh   # one model at a time, context 168, horizon 24
 ```
+
+## Imputing the raw air-quality data (SoftImpute only)
+
+`scripts/impute_airquality.py` cleans the raw per-station CSVs and fills their internal gaps with one method for every dataset: SoftImpute (low-rank matrix
+completion across the stations of a network / country and pollutant). Cleaning removes negatives, sentinel codes (-9999, 9999, ...), values above 5000, log-scale
+outliers and frozen runs. Leading/trailing hours, gaps longer than `--max-gap-hours` (720) and every series' last `--hold-out-hours` (336) are left empty;
+stations with too little data or too weak a correlation with the rest of their network (`--min-corr`, 0.5) are not imputed (`keep=0`). All filled values are >= 0.
+Only numpy, pandas and scikit-learn are needed; the full description is in the script's docstring.
+
+```bash
+uv run --python 3.11 --with numpy --with pandas --with scikit-learn python scripts/impute_airquality.py \
+    --src <raw root with <NETWORK>/processed/*.csv> --out <out dir> --write-flags --workers 4          # --only AURN/NO2 to run one group
+uv run --python 3.11 --with numpy --with pandas --with scikit-learn python scripts/test_impute_airquality.py   # checks on a synthetic network
+```
